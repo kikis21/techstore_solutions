@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Vendas{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Histórico de Vendas</h2>
+    <a href="{{ url_for('vendas.nova_venda') }}" class="btn btn-primary">
+        <i class="bi bi-cart-plus"></i> Registrar Venda
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Data</th>
+                        <th>Cliente</th>
+                        <th>Produto</th>
+                        <th>Qtd</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for v in vendas %}
+                    <tr>
+                        <td>{{ v.data_venda.strftime('%d/%m/%Y %H:%M') }}</td>
+                        <td>{{ v.cliente.nome }}</td>
+                        <td>{{ v.produto.nome }}</td>
+                        <td>{{ v.quantidade }}</td>
+                        <td>R$ {{ "%.2f"|format(v.valor_total) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

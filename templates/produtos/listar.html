@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Produtos{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Gerenciamento de Produtos</h2>
+    <a href="{{ url_for('produtos.novo_produto') }}" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Novo Produto
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Categoria</th>
+                        <th>Preço</th>
+                        <th>Estoque</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in produtos %}
+                    <tr>
+                        <td>{{ p.id }}</td>
+                        <td>{{ p.nome }}</td>
+                        <td>{{ p.categoria }}</td>
+                        <td>R$ {{ "%.2f"|format(p.preco) }}</td>
+                        <td>
+                            <span class="badge {% if p.estoque < 5 %}bg-danger{% else %}bg-success{% endif %}">
+                                {{ p.estoque }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('produtos.editar_produto', id=p.id) }}" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a href="{{ url_for('produtos.excluir_produto', id=p.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Deseja excluir este produto?')">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
